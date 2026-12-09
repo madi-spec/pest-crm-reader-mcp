@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "pest-crm-reader",
+  "display_name": "Pest CRM Reader",
+  "version": "0.1.0",
+  "description": "Ask Claude about your own customers, visits, invoices and routes. Read-only. Works with the FieldRoutes API. Unofficial.",
+  "long_description": "Pest CRM Reader lets a pest control company ask Claude about its own data: who a customer is and what they owe, which visits are booked and with which technician, what each route looks like for a day, service plans, invoices and service history.\n\nIt only reads. There is no tool that can add, change or delete anything, and the code refuses any request that is not a search or a lookup. It runs on your computer with your own FieldRoutes API key and token, and talks only to your company's own FieldRoutes address. Nothing goes to us.\n\nUnofficial: not affiliated with or endorsed by FieldRoutes or ServiceTitan. Your use of the FieldRoutes API is governed by your own agreement with FieldRoutes.",
+  "author": {
+    "name": "xrai labs",
+    "url": "https://xrailabs.ai"
+  },
+  "homepage": "https://xrailabs.ai",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["pest control", "crm", "read-only", "customers", "appointments", "invoices", "routes"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "FIELDROUTES_SUBDOMAIN": "${user_config.subdomain}",
+        "FIELDROUTES_AUTH_KEY": "${user_config.auth_key}",
+        "FIELDROUTES_AUTH_TOKEN": "${user_config.auth_token}"
+      }
+    }
+  },
+  "user_config": {
+    "subdomain": {
+      "type": "string",
+      "title": "Company subdomain",
+      "description": "The first part of your FieldRoutes web address. For acmepest.pestroutes.com, enter acmepest.",
+      "required": true
+    },
+    "auth_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Your FieldRoutes API key. Kept on this computer and sent only to your own FieldRoutes address.",
+      "sensitive": true,
+      "required": true
+    },
+    "auth_token": {
+      "type": "string",
+      "title": "API token",
+      "description": "Your FieldRoutes API token, made with the key above.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "find_customers", "description": "Find customers by name, phone, email, address, zip, company name or customer id." },
+    { "name": "get_customer", "description": "One customer's full record, including balance owed and days past due." },
+    { "name": "list_balances_owed", "description": "Customers who owe money, biggest balance first, with the total owed." },
+    { "name": "list_appointments", "description": "Appointments in a date range, for one customer, technician or status." },
+    { "name": "service_history", "description": "A customer's completed services, newest first, with technician and notes." },
+    { "name": "list_subscriptions", "description": "Service plans: how often serviced and billed, charges, next service date." },
+    { "name": "list_invoices", "description": "Invoices with totals and what is still owed." },
+    { "name": "routes_for_day", "description": "The routes for one day: technician and how many appointments each has." },
+    { "name": "list_technicians", "description": "Technicians with their names and office." },
+    { "name": "list_offices", "description": "The offices (branches) your API key can see." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "privacy_policies": []
+}

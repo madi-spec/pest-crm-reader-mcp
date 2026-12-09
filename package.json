@@ -1,0 +1,44 @@
+{
+  "name": "pest-crm-reader-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server that lets a pest control company ask its AI assistant about its own customers, appointments, plans, invoices and routes. Works with the FieldRoutes API. Unofficial.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test",
+    "pack:desktop": "bash scripts/pack-desktop.sh"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pest-control",
+    "crm",
+    "read-only",
+    "ai-assistant"
+  ],
+  "author": "xrai labs (https://xrailabs.ai)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pest-crm-reader-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
