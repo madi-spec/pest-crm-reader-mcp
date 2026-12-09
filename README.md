@@ -201,14 +201,18 @@ In a new chat, ask: **"List our offices."** Your app may ask whether it may use 
 
 The one-click Claude Desktop file asks for the first three and always uses the defaults for the rest. Here you can change the optional ones: add them to `env` in your app's settings, or as more `-e NAME=value` parts in the Claude Code command.
 
-| Setting | Required | Default | What it does |
-|---|---|---|---|
-| `FIELDROUTES_SUBDOMAIN` | yes | | Your subdomain, like `acmepest`. `acmepest.pestroutes.com` also works. |
-| `FIELDROUTES_AUTH_KEY` | yes | | Your API key. |
-| `FIELDROUTES_AUTH_TOKEN` | yes | | Your API token. |
-| `PEST_READER_MIN_INTERVAL_MS` | no | `1500` | Least time between requests, in milliseconds. It can't go below 1000, which is 60 a minute. |
-| `PEST_READER_MAX_REQUESTS` | no | `300` | Most requests each time the connector starts. At most 3000. |
-| `PEST_READER_OFFICE_IDS` | no | all | Search only these offices, like `1,4`. |
+- **`FIELDROUTES_SUBDOMAIN`** (required)\
+  Your subdomain, like `acmepest`. `acmepest.pestroutes.com` also works.
+- **`FIELDROUTES_AUTH_KEY`** (required)\
+  Your API key.
+- **`FIELDROUTES_AUTH_TOKEN`** (required)\
+  Your API token.
+- **`PEST_READER_MIN_INTERVAL_MS`** (optional, default `1500`)\
+  Least time between requests, in milliseconds. It can't go below 1000, which is 60 a minute.
+- **`PEST_READER_MAX_REQUESTS`** (optional, default `300`)\
+  Most requests each time the connector starts. At most 3000.
+- **`PEST_READER_OFFICE_IDS`** (optional, default all offices)\
+  Search only these offices, like `1,4`.
 
 ---
 
@@ -278,43 +282,62 @@ The connector's messages name its settings the way the build-it-yourself setup d
 
 ### In Claude Desktop
 
-| You see | What to do |
-|---|---|
-| Claude says it can't see your FieldRoutes data, or answers without looking anything up | Check that you are in the Claude Desktop app on the computer where you installed it (not a web browser or the phone app), that you started a new chat, and that **Pest CRM Reader** is switched on under **+ > Connectors**. Then ask again and name it: "Use Pest CRM Reader to list our offices." |
-| Double-clicking the file does not open Claude, Windows asks which app to open it with, or there is no **Install** button | Install it from Settings instead (Install, Step 2). Make sure Claude Desktop is up to date: on a Mac choose **Claude > Check for Updates**; on Windows choose **Help > Check for Updates**, or download Claude again from [claude.ai/download](https://claude.ai/download) and install it over the old one. If it still fails, download the file again: the first download may not have finished. |
-| On a work (Team or Enterprise) Claude account: **Extensions** is missing from Settings, you can't install the file, or Pest CRM Reader shows **Disabled** and **Not allowed in your current organization** | Your organization's owner may allow only approved extensions. They can add this file for your team: see Anthropic's guide [Enabling and using the desktop extension allowlist](https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist). |
-| **Pest CRM Reader** is not in the **+ > Connectors** list | Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that all three boxes are filled in. |
-| **Pest CRM Reader** is switched off, or shows an error | Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next row). |
-| You want to read the log | Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. Find the line `pest-crm-reader: cannot start`. Each line under it names one setting to fix. |
-| `FIELDROUTES_SUBDOMAIN looks like an API key or token` | The key or token was pasted into the **Company subdomain** box. That box is not kept in secure storage, so the key must be replaced. For now, put the subdomain, the key and the token each in its own box. Then ask FieldRoutes support for a new key: send the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in the **API key** and **API token** boxes (see "To change a setting" above). |
-| `FIELDROUTES_SUBDOMAIN must be your company's subdomain` | The **Company subdomain** box holds something that is not a subdomain, such as a space, `www` or another website's address. Enter just the first part of the address you sign in to FieldRoutes at, like `acmepest`. A subdomain that is spelled wrong may show "Could not reach" or "refused the API key or token" instead (see [below](#messages-from-the-connector-any-app)). |
+- **Claude says it can't see your FieldRoutes data, or answers without looking anything up**\
+  Check that you are in the Claude Desktop app on the computer where you installed it (not a web browser or the phone app), that you started a new chat, and that **Pest CRM Reader** is switched on under **+ > Connectors**. Then ask again and name it: "Use Pest CRM Reader to list our offices."
+- **Double-clicking the file does not open Claude, Windows asks which app to open it with, or there is no Install button**\
+  Install it from Settings instead (Install, Step 2). Make sure Claude Desktop is up to date: on a Mac choose **Claude > Check for Updates**; on Windows choose **Help > Check for Updates**, or download Claude again from [claude.ai/download](https://claude.ai/download) and install it over the old one. If it still fails, download the file again: the first download may not have finished.
+- **On a work (Team or Enterprise) Claude account: Extensions is missing from Settings, you can't install the file, or Pest CRM Reader shows Disabled and Not allowed in your current organization**\
+  Your organization's owner may allow only approved extensions. They can add this file for your team: see Anthropic's guide [Enabling and using the desktop extension allowlist](https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist).
+- **Pest CRM Reader is not in the + > Connectors list**\
+  Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that all three boxes are filled in.
+- **Pest CRM Reader is switched off, or shows an error**\
+  Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next item).
+- **You want to read the log**\
+  Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. Find the line `pest-crm-reader: cannot start`. Each line under it names one setting to fix.
+- **`FIELDROUTES_SUBDOMAIN looks like an API key or token`**\
+  The key or token was pasted into the **Company subdomain** box. That box is not kept in secure storage, so the key must be replaced. For now, put the subdomain, the key and the token each in its own box. Then ask FieldRoutes support for a new key: send the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in the **API key** and **API token** boxes (see "To change a setting" above).
+- **`FIELDROUTES_SUBDOMAIN must be your company's subdomain`**\
+  The **Company subdomain** box holds something that is not a subdomain, such as a space, `www` or another website's address. Enter just the first part of the address you sign in to FieldRoutes at, like `acmepest`. A subdomain that is spelled wrong may show "Could not reach" or "refused the API key or token" instead (see [below](#messages-from-the-connector-any-app)).
 
 ### While you build it yourself
 
-| You see | What to do |
-|---|---|
-| "running scripts is disabled on this system" | You are in PowerShell. Use Command Prompt instead (Step 3). |
-| "'npm' is not recognized" | Node.js is not installed, or the window was opened before you installed it. Install Node (Step 1), close the window and open a new Command Prompt. |
-| `npm error` while running `npm install` | Check that `node --version` says `v22` or higher (Step 1) and that this computer is online. Then run `npm install` again. |
-| Your app does not list **pest-crm-reader** at all | The settings file has a typo, or the app was not fully quit. Open the file again and compare it with the example: every `{` has its `}`, every value is in straight quotes `"`, and there is a comma between two entries. Then quit the app completely and open it again. |
-| The app's log says `spawn node ENOENT` or that it cannot find `node` | The app cannot find Node.js. Quit the app completely and open it again: this is needed once after installing Node. If it still fails, replace `node` in the settings with Node's full path. On Windows that is usually `C:/Program Files/nodejs/node.exe`. On a Mac, type `which node` in Terminal and use what it prints. |
-| The app's log says `Cannot find module` | The path in the settings is wrong, or the build did not finish. Copy the path again (Step 5) and check that the `dist` folder has `index.js` in it. |
-| Claude Code's `/mcp` shows **pest-crm-reader** as failed | Check the values and the path you typed. To start over, run `claude mcp remove pest-crm-reader --scope user` and add it again (Step 6). |
+- **"running scripts is disabled on this system"**\
+  You are in PowerShell. Use Command Prompt instead (Step 3).
+- **"'npm' is not recognized"**\
+  Node.js is not installed, or the window was opened before you installed it. Install Node (Step 1), close the window and open a new Command Prompt.
+- **`npm error` while running `npm install`**\
+  Check that `node --version` says `v22` or higher (Step 1) and that this computer is online. Then run `npm install` again.
+- **Your app does not list pest-crm-reader at all**\
+  The settings file has a typo, or the app was not fully quit. Open the file again and compare it with the example: every `{` has its `}`, every value is in straight quotes `"`, and there is a comma between two entries. Then quit the app completely and open it again.
+- **The app's log says `spawn node ENOENT` or that it cannot find `node`**\
+  The app cannot find Node.js. Quit the app completely and open it again: this is needed once after installing Node. If it still fails, replace `node` in the settings with Node's full path. On Windows that is usually `C:/Program Files/nodejs/node.exe`. On a Mac, type `which node` in Terminal and use what it prints.
+- **The app's log says `Cannot find module`**\
+  The path in the settings is wrong, or the build did not finish. Copy the path again (Step 5) and check that the `dist` folder has `index.js` in it.
+- **Claude Code's `/mcp` shows pest-crm-reader as failed**\
+  Check the values and the path you typed. To start over, run `claude mcp remove pest-crm-reader --scope user` and add it again (Step 6).
 
 ### Messages from the connector (any app)
 
-| You see | What to do |
-|---|---|
-| "Could not reach … pestroutes.com" | The subdomain is misspelled, or this computer is offline. Check it against the address you sign in to FieldRoutes at. |
-| "refused the API key or token" | Check the key, the token and the subdomain. If all three are right, ask FieldRoutes support to check that the key is turned on. Then quit your AI app completely and open it again. In Claude Code, start a new session. |
-| "may not read this kind of record" | Your key is not allowed to read that kind of record. Other questions still work. To get those answers too, ask FieldRoutes support to let this key read that kind of record. |
-| "daily request allowance is used up" | FieldRoutes resets it the next day. Quit your AI app completely and open it again then. |
-| "used its 300 requests for this run" | Quit your AI app completely and open it again; that starts a new run of 300. In the build-it-yourself setup you can also raise `PEST_READER_MAX_REQUESTS` (at most 3000). |
-| Customers from only one office | Ask "List our offices" to see which offices your key can see. If an office is missing, ask FieldRoutes support to let this key see it. In the build-it-yourself setup, also check `PEST_READER_OFFICE_IDS`. |
-| "Stopped after an earlier error" | An earlier question hit a refused key or the daily limit, and the connector stopped to protect your allowance. Fix that first (see those rows), then quit your AI app completely and open it again. |
-| "FieldRoutes is limiting requests right now" | FieldRoutes' per-minute limit was still hit after waiting. Your other integrations may share that limit. Wait a minute and ask again. If it happens often in the build-it-yourself setup, set `PEST_READER_MIN_INTERVAL_MS` to `3000`. |
-| "something that is not JSON" or "answered HTTP …" | FieldRoutes sent back something unexpected, often for a few minutes at a time. Try again later. If it keeps happening, check the subdomain. |
-| "returned no offices for this key" | FieldRoutes says this key can see no offices. Ask FieldRoutes support to let this key see your offices. |
+- **"Could not reach … pestroutes.com"**\
+  The subdomain is misspelled, or this computer is offline. Check it against the address you sign in to FieldRoutes at.
+- **"refused the API key or token"**\
+  Check the key, the token and the subdomain. If all three are right, ask FieldRoutes support to check that the key is turned on. Then quit your AI app completely and open it again. In Claude Code, start a new session.
+- **"may not read this kind of record"**\
+  Your key is not allowed to read that kind of record. Other questions still work. To get those answers too, ask FieldRoutes support to let this key read that kind of record.
+- **"daily request allowance is used up"**\
+  FieldRoutes resets it the next day. Quit your AI app completely and open it again then.
+- **"used its 300 requests for this run"**\
+  Quit your AI app completely and open it again; that starts a new run of 300. In the build-it-yourself setup you can also raise `PEST_READER_MAX_REQUESTS` (at most 3000).
+- **Customers from only one office**\
+  Ask "List our offices" to see which offices your key can see. If an office is missing, ask FieldRoutes support to let this key see it. In the build-it-yourself setup, also check `PEST_READER_OFFICE_IDS`.
+- **"Stopped after an earlier error"**\
+  An earlier question hit a refused key or the daily limit, and the connector stopped to protect your allowance. Fix that first (see those items above), then quit your AI app completely and open it again.
+- **"FieldRoutes is limiting requests right now"**\
+  FieldRoutes' per-minute limit was still hit after waiting. Your other integrations may share that limit. Wait a minute and ask again. If it happens often in the build-it-yourself setup, set `PEST_READER_MIN_INTERVAL_MS` to `3000`.
+- **"something that is not JSON" or "answered HTTP …"**\
+  FieldRoutes sent back something unexpected, often for a few minutes at a time. Try again later. If it keeps happening, check the subdomain.
+- **"returned no offices for this key"**\
+  FieldRoutes says this key can see no offices. Ask FieldRoutes support to let this key see your offices.
 
 ## Turn it off, remove it, or update it
 
