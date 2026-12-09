@@ -10,7 +10,7 @@
 > - **What it is:** a small add-on (an [MCP](https://modelcontextprotocol.io) connector) that your AI app runs on your own computer. It lets the assistant look things up in your FieldRoutes data with your own API key.
 > - **What it costs:** nothing. It is free and open source (MIT).
 > - **What it cannot do:** change anything. It cannot book, move, cancel, edit, bill or delete.
-> - **Who sets it up:** you can, with no coding. In Claude Desktop it is one file and about 5 minutes, once you have a FieldRoutes API key (getting one can take longer if FieldRoutes support has to make it). Other AI apps take about 20 minutes and a few typed commands. You can also hand this page to whoever looks after your computers.
+> - **Who sets it up:** you can, with no coding. In Claude Desktop it is one file and about 5 minutes, once you have a FieldRoutes API key. Getting the key from FieldRoutes support can take a few business days, so ask for it first (see [What you need](#what-you-need)). Other AI apps take about 20 minutes and a few typed commands. You can also hand this page to whoever looks after your computers.
 > - **Where it works:** only in the app you set it up in, on that computer, while the app is open. In Claude, that is the Claude Desktop app. It does not appear on claude.ai in a web browser or in the Claude phone app. Each computer needs its own setup.
 
 Once it is connected, you can ask things like:
@@ -31,13 +31,15 @@ Once it is connected, you can ask things like:
 ## Before you connect: two risks
 
 1. **Customer records hold text other people typed**, such as notes. If your assistant also has tools that send email or browse the web, that text could try to steer it into sending your data somewhere. Use this connector in an AI app where those tools are turned off, or where the app asks you before using them. In Claude Desktop, click **+** in the message box and switch off anything that can browse the web or send email or messages while you use this connector. If Claude asks to use one of those during a chat about customers, don't allow it.
-2. **Where your API key is kept.** In Claude Desktop, with the one-click file below, your key and token are kept in your computer's secure storage (Keychain on a Mac, Credential Manager on Windows). In other AI apps they sit in that app's settings file, in plain text, on your computer, and anyone who can open that file can read them. Either way, use a separate key just for this connector (see below), and turn it off in FieldRoutes if the computer is lost or shared.
+2. **Where your API key is kept.** In Claude Desktop, with the one-click file below, your key and token are kept in your computer's secure storage (Keychain on a Mac, Credential Manager on Windows). In other AI apps they sit in that app's settings file, in plain text, on your computer, and anyone who can open that file can read them. Either way, use a separate key just for this connector (see below). If the computer is lost or shared, turn that key off in FieldRoutes if your admin screens allow it, or ask FieldRoutes support to turn it off.
 
 ## What you need
 
-1. **A FieldRoutes API key and token.** A FieldRoutes admin makes these in FieldRoutes' API key settings. Make a new key just for this connector, so you can turn it off on its own. If FieldRoutes lets you choose what the key may do, allow reading only. If you have more than one office, ask for a key that can see all of them: a key may see only one office. If you can't find where to make a key, send FieldRoutes support this message (fill in the brackets):
+1. **A FieldRoutes API key and token.** Ask FieldRoutes support for these first: the reply can take a few business days. Send them this message from the email address on your FieldRoutes account (fill in the brackets):
 
-   > Please create a new API key and token for [company name], FieldRoutes address [acmepest].pestroutes.com. We will use it only to read our own data: customers, appointments, subscriptions, tickets (invoices), routes, employees, offices and service types. If the key can be limited to reading, please do that. It needs to see all of our offices.
+   > Please create a new API key and token for [company name], FieldRoutes address [acmepest].pestroutes.com. We will use it only to read our own data: customers, appointments, subscriptions, tickets (invoices), routes, employees, offices and service types. If the key can be limited to reading, please do that. It needs to see all of our offices. This key is only for one read-only tool, so please keep the keys our other tools use as they are.
+
+   If your FieldRoutes admin screens let you make keys yourself, you can make one there instead: a new key just for this connector, limited to reading if FieldRoutes allows it, that can see all your offices (a key may see only one office).
 
 2. **Your FieldRoutes subdomain.** It's the first part of the address you sign in at. For `acmepest.pestroutes.com` (or `acmepest.fieldroutes.com`), the subdomain is `acmepest`. Pasting the whole address also works.
 3. **Claude Desktop**, signed in, on a Mac or a Windows PC. Download it free from [claude.ai/download](https://claude.ai/download). Desktop extensions work in Claude Desktop when you are signed in. On a Team or Enterprise plan, your organization's owner can turn them off or limit them (see [Troubleshooting](#troubleshooting)).
@@ -68,7 +70,7 @@ Claude asks for three things. Fill in all three, then save.
 | Box | What to enter |
 |---|---|
 | **Company subdomain** | Your subdomain, like `acmepest`. Pasting the whole sign-in address also works. |
-| **API key** | The API key you made in FieldRoutes. |
+| **API key** | The API key you got from FieldRoutes. |
 | **API token** | The API token that came with that key. |
 
 Claude keeps the key and the token in your computer's secure storage, not in a text file. The connector cannot start until all three boxes are filled in.
@@ -250,7 +252,7 @@ The first question after you open your AI app takes about 5 requests, a few more
 ## Your data and your keys
 
 - **The connector runs on your computer.** It talks only to your own `<subdomain>.pestroutes.com` address. Your keys and data never pass through any server of ours. It refuses to send your key to any other address.
-- **Your keys are sent only to FieldRoutes, with each request.** The connector never writes the API key or token to its log, and it removes them from anything FieldRoutes sends back before your assistant sees it. Put each one in its own box: whatever is in the **Company subdomain** box shows up in Claude's log and in error messages. If a key or token is pasted there by mistake, the connector refuses to start without repeating it; turn that key off in FieldRoutes and make a new one anyway.
+- **Your keys are sent only to FieldRoutes, with each request.** The connector never writes the API key or token to its log, and it removes them from anything FieldRoutes sends back before your assistant sees it. Put each one in its own box: whatever is in the **Company subdomain** box shows up in Claude's log and in error messages. If a key or token is pasted there by mistake, the connector refuses to start without repeating it; ask FieldRoutes support for a new key anyway: send the message in [What you need](#what-you-need) and add "Please also turn off the key we use for this tool now."
 - **Your assistant sees whatever the tools return,** including customer names, addresses, phone numbers and balances. That data goes to whichever AI provider you use. Use an AI plan your company is comfortable trusting with customer data. On a personal (non-work) Claude plan, open **Settings > Privacy** and look at **Help improve our AI models**. Turn it off if you don't want chats that hold customer details used to train Claude.
 - **Your assistant never sees the payment details FieldRoutes keeps on file:** card numbers, a card's last four digits or expiry date, bank account details, or customer portal login links. FieldRoutes sends some of these inside each customer record, and the connector leaves them out of every answer. It does say whether autopay is on and whether it uses a card or a bank account. Notes on a visit are passed on exactly as someone typed them, so anything typed into a note (even a card number) reaches your assistant.
 
@@ -283,7 +285,7 @@ The connector's messages name its settings the way the build-it-yourself setup d
 | **Pest CRM Reader** is not in the **+ > Connectors** list | Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that all three boxes are filled in. |
 | **Pest CRM Reader** is switched off, or shows an error | Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next row). |
 | You want to read the log | Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. Find the line `pest-crm-reader: cannot start`. Each line under it names one setting to fix. |
-| `FIELDROUTES_SUBDOMAIN looks like an API key or token` | The key or token was pasted into the **Company subdomain** box. Put each one in its own box, then turn that key off in FieldRoutes and make a new one, because the box is not kept in secure storage. |
+| `FIELDROUTES_SUBDOMAIN looks like an API key or token` | The key or token was pasted into the **Company subdomain** box. Put each one in its own box, then ask FieldRoutes support for a new key: send the message in [What you need](#what-you-need) and add "Please also turn off the key we use for this tool now." The box is not kept in secure storage, so the old key should not be used again. |
 | `FIELDROUTES_SUBDOMAIN must be your company's subdomain` | The **Company subdomain** box holds something that is not a subdomain, such as a space, `www` or another website's address. Enter just the first part of the address you sign in to FieldRoutes at, like `acmepest`. A subdomain that is spelled wrong may show "Could not reach" or "refused the API key or token" instead (see [below](#messages-from-the-connector-any-app)). |
 
 ### While you build it yourself
@@ -303,25 +305,25 @@ The connector's messages name its settings the way the build-it-yourself setup d
 | You see | What to do |
 |---|---|
 | "Could not reach … pestroutes.com" | The subdomain is misspelled, or this computer is offline. Check it against the address you sign in to FieldRoutes at. |
-| "refused the API key or token" | Check the key, the token and the subdomain. Make sure the key is active in FieldRoutes, then quit your AI app completely and open it again. In Claude Code, start a new session. |
-| "may not read this kind of record" | Your key is not allowed to read that kind of record. Other questions still work. The key's permissions are set in FieldRoutes. |
+| "refused the API key or token" | Check the key, the token and the subdomain. If all three are right, ask FieldRoutes support to check that the key is turned on. Then quit your AI app completely and open it again. In Claude Code, start a new session. |
+| "may not read this kind of record" | Your key is not allowed to read that kind of record. Other questions still work. To get those answers too, ask FieldRoutes support to let this key read that kind of record. |
 | "daily request allowance is used up" | FieldRoutes resets it the next day. Quit your AI app completely and open it again then. |
 | "used its 300 requests for this run" | Quit your AI app completely and open it again; that starts a new run of 300. In the build-it-yourself setup you can also raise `PEST_READER_MAX_REQUESTS` (at most 3000). |
-| Customers from only one office | Ask "List our offices" to see which offices your key can see. If an office is missing, check the key in FieldRoutes. In the build-it-yourself setup, also check `PEST_READER_OFFICE_IDS`. |
+| Customers from only one office | Ask "List our offices" to see which offices your key can see. If an office is missing, ask FieldRoutes support to let this key see it. In the build-it-yourself setup, also check `PEST_READER_OFFICE_IDS`. |
 | "Stopped after an earlier error" | An earlier question hit a refused key or the daily limit, and the connector stopped to protect your allowance. Fix that first (see those rows), then quit your AI app completely and open it again. |
 | "FieldRoutes is limiting requests right now" | FieldRoutes' per-minute limit was still hit after waiting. Your other integrations may share that limit. Wait a minute and ask again. If it happens often in the build-it-yourself setup, set `PEST_READER_MIN_INTERVAL_MS` to `3000`. |
 | "something that is not JSON" or "answered HTTP …" | FieldRoutes sent back something unexpected, often for a few minutes at a time. Try again later. If it keeps happening, check the subdomain. |
-| "returned no offices for this key" | FieldRoutes says this key can see no offices. Check the key in FieldRoutes, or ask FieldRoutes support which offices it can read. |
+| "returned no offices for this key" | FieldRoutes says this key can see no offices. Ask FieldRoutes support to let this key see your offices. |
 
 ## Turn it off, remove it, or update it
 
 **In Claude Desktop**
 - **Turn it off for now:** click **+** in the message box, hover over **Connectors** and switch **Pest CRM Reader** off.
-- **Remove it:** open the **Extensions** page (**Settings > Desktop app**, then **Manage** next to **Extensions**), click **Pest CRM Reader** and uninstall it from its page. Then turn its key off in FieldRoutes.
+- **Remove it:** open the **Extensions** page (**Settings > Desktop app**, then **Manage** next to **Extensions**), click **Pest CRM Reader** and uninstall it from its page. Then have its key turned off: in FieldRoutes if your admin screens allow it, or by asking FieldRoutes support.
 - **Update it:** download the newer `pest-crm-reader.mcpb` from the [Releases page](https://github.com/madi-spec/pest-crm-reader-mcp/releases/latest) and install it the same way (Install, Steps 1 and 2). A file you install yourself does not update on its own. If Claude asks for the three settings again, enter them as before.
 
 **In Claude Code and other apps**
-- **Remove it:** in Claude Code, run `claude mcp remove pest-crm-reader --scope user`. In other apps, delete the `pest-crm-reader` entry from the app's MCP settings, then quit the app completely and open it again. Then turn the key off in FieldRoutes.
+- **Remove it:** in Claude Code, run `claude mcp remove pest-crm-reader --scope user`. In other apps, delete the `pest-crm-reader` entry from the app's MCP settings, then quit the app completely and open it again. Then have the key turned off: in FieldRoutes if your admin screens allow it, or by asking FieldRoutes support.
 - **Update it:** quit your AI app. Delete the old `pest-crm-reader-mcp-main` folder, then repeat Steps 2 to 4 with the new ZIP. The path stays the same, so your app's settings don't change. Open your app again.
 
 **Hear about new versions:** click **Watch** at the top of this page, choose **Custom**, tick **Releases** and click **Apply**. This needs a free GitHub account.
