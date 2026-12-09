@@ -15,12 +15,12 @@
 
 Once it is connected, you can ask things like:
 
-> *"Who owes us the most right now?"*
-> *"Which customers named Garcia owe us money?"*
-> *"What's on Martha's route tomorrow?"*
-> *"When was the Smiths' last service, and what did the tech note?"*
-> *"How many appointments do we have on each route Friday?"*
-> *"What plan is customer 10482 on, and when is their next service?"*
+> - *"Who owes us the most right now?"*
+> - *"Which customers named Garcia owe us money?"*
+> - *"What's on Martha's route tomorrow?"*
+> - *"When was the Smiths' last service, and what did the tech note?"*
+> - *"How many appointments do we have on each route Friday?"*
+> - *"What plan is customer 10482 on, and when is their next service?"*
 
 > **Unofficial: not affiliated with or endorsed by FieldRoutes or ServiceTitan.** "FieldRoutes" is used only to say which API it works with. Your use of the FieldRoutes API is governed by your own agreement with FieldRoutes; you are responsible for following it.
 
