@@ -8,10 +8,14 @@
 
 > **At a glance**
 > - **What it is:** a small add-on (an [MCP](https://modelcontextprotocol.io) connector) that your AI app runs on your own computer. It lets the assistant look things up in your FieldRoutes data with your own API key.
-> - **What it costs:** nothing. It is free and open source (MIT).
+> - **What it costs:** the connector is free and open source (MIT). Your FieldRoutes plan, fees and API limits still apply.
 > - **What it cannot do:** change anything. It cannot book, move, cancel, edit, bill or delete.
 > - **Who sets it up:** you can, with no coding. In Claude Desktop it is one file and about 5 minutes, once you have a FieldRoutes API key. Getting the key from FieldRoutes support can take a few business days, so ask for it first (see [What you need](#what-you-need)). Other AI apps take about 20 minutes and a few typed commands. You can also hand this page to whoever looks after your computers.
 > - **Where it works:** only in the app you set it up in, on that computer, while the app is open. In Claude, that is the Claude Desktop app. It does not appear on claude.ai in a web browser or in the Claude phone app. Each computer needs its own setup.
+
+**Where your data goes.** The connector runs on your own computer. It keeps your API key there and uses it to sign in directly to your company's FieldRoutes account. Your AI app sends your question and the records it looks up to its AI provider as part of the chat. We receive none of your keys, questions or records.
+
+Use a key issued to your company for the offices you are authorized to read. Before connecting, check that your FieldRoutes agreement covers this use and that your company permits the AI provider to handle the records you ask about. Keep your admin login private. Use, keep and share records only as your agreement permits. See the [FieldRoutes Terms of Service, sections 3.F and 4.A](https://www.fieldroutes.com/terms-of-service).
 
 Once it is connected, you can ask things like:
 
