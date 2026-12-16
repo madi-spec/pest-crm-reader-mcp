@@ -28,7 +28,7 @@ Once it is connected, you can ask things like:
 
 > **Unofficial: not affiliated with or endorsed by FieldRoutes or ServiceTitan.** "FieldRoutes" is used only to say which API it works with. Your use of the FieldRoutes API is governed by your own agreement with FieldRoutes; you are responsible for following it.
 
-**Jump to:** [Install in Claude Desktop](#install-in-claude-desktop-one-click-about-5-minutes) · [Check that it works](#check-that-it-works) · [Other AI apps and Claude Code](#other-ai-apps-and-claude-code-build-it-yourself-about-20-minutes) · [Troubleshooting](#troubleshooting) · [Your data and your keys](#your-data-and-your-keys)
+**Jump to:** [Install in Claude Desktop](#install-in-claude-desktop) · [Check that it works](#check-that-it-works) · [Other AI apps and Claude Code](#other-ai-apps-and-claude-code-build-it-yourself-about-20-minutes) · [Troubleshooting](#troubleshooting) · [Your data and your keys](#your-data-and-your-keys)
 
 ---
 
@@ -50,9 +50,9 @@ Once it is connected, you can ask things like:
 
 Using a different AI app, or Claude Code? Skip to [Other AI apps and Claude Code](#other-ai-apps-and-claude-code-build-it-yourself-about-20-minutes).
 
-## Install in Claude Desktop (one click, about 5 minutes)
+## <a name="install-in-claude-desktop-one-click-about-5-minutes"></a>Install in Claude Desktop
 
-Claude Desktop includes Node.js, which the connector needs, so there is nothing else to install, no command window and no settings file to edit.
+Setup takes about 5 minutes once you have your API key and token. Claude Desktop includes Node.js, so you can install the connector from one file without typing commands or editing settings files.
 
 **Step 1. Download the connector file.**
 Click **[Download pest-crm-reader.mcpb](https://github.com/madi-spec/pest-crm-reader-mcp/releases/latest/download/pest-crm-reader.mcpb)**. You can also open the [Releases page](https://github.com/madi-spec/pest-crm-reader-mcp/releases/latest) and click `pest-crm-reader.mcpb` under **Assets**.
@@ -102,7 +102,7 @@ If you see a message instead of an answer, find its words in [Troubleshooting](#
 
 ## Other AI apps and Claude Code (build it yourself, about 20 minutes)
 
-**Using Claude Desktop? Use the [one-click file](#install-in-claude-desktop-one-click-about-5-minutes) instead.** This part is for Claude Code, Cursor, Windsurf, VS Code and other apps that run MCP servers on your computer. You will type a few commands. Each step says what you should see.
+**Using Claude Desktop? Use the [one-click file](#install-in-claude-desktop) instead.** This part is for Claude Code, Cursor, Windsurf, VS Code and other apps that run MCP servers on your computer. You will type a few commands. Each step says what you should see.
 
 ### Step 1. Install Node.js 22 or newer
 
@@ -282,7 +282,7 @@ No tool here can reschedule, cancel or change anything, so your assistant cannot
 
 The connector's messages name its settings the way the build-it-yourself setup does. In Claude Desktop, `FIELDROUTES_SUBDOMAIN`, `FIELDROUTES_AUTH_KEY` and `FIELDROUTES_AUTH_TOKEN` are the **Company subdomain**, **API key** and **API token** boxes. Claude often puts the connector's message in its own words. To get the exact wording, ask: "What exact message did Pest CRM Reader send back?"
 
-**To change a setting in Claude Desktop:** click your initials or name in the lower left corner, choose **Settings**, go to **Desktop app** and click **Manage** next to **Extensions**. Click **Pest CRM Reader** to review its settings, fix the box, save, then quit Claude completely and open it again (see [Install, Step 4](#install-in-claude-desktop-one-click-about-5-minutes)).
+**To change a setting in Claude Desktop:** click your initials or name in the lower left corner, choose **Settings**, go to **Desktop app** and click **Manage** next to **Extensions**. Click **Pest CRM Reader** to review its settings, fix the box, save, then quit Claude completely and open it again (see [Install, Step 4](#install-in-claude-desktop)).
 
 ### In Claude Desktop
 
