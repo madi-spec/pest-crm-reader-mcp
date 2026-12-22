@@ -22,7 +22,7 @@ Once it is connected, you can ask things like:
 > - *"Who owes us the most right now?"*
 > - *"Which customers named Garcia owe us money?"*
 > - *"What's on Martha's route tomorrow?"*
-> - *"When was the Smiths' last service, and what did the tech note?"*
+> - *"When was the Smiths' last service, and who did it?"*
 > - *"How many appointments do we have on each route Friday?"*
 > - *"What plan is customer 10482 on, and when is their next service?"*
 
