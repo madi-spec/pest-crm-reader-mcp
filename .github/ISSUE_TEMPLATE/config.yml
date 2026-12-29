@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Q&A page
+    url: https://github.com/madi-spec/pest-crm-reader-mcp/discussions/categories/q-a
+    about: Questions other people asked, with answers. You can ask there too.
