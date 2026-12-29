@@ -2,6 +2,8 @@
 
 **Ask your AI assistant about your own customers, visits, invoices and routes. Read-only. Works with the FieldRoutes API, using your own API key.**
 
+**Questions or ideas?** [Ask a question](https://github.com/madi-spec/pest-crm-reader-mcp/issues/new?template=question.yml) · [Ask for a feature](https://github.com/madi-spec/pest-crm-reader-mcp/issues/new?template=feature_request.yml) · [Tell us you use it](https://github.com/madi-spec/pest-crm-reader-mcp/issues/new?template=we_use_it.yml) · [Read past answers](https://github.com/madi-spec/pest-crm-reader-mcp/discussions/categories/q-a). You need a free GitHub login, and anyone can read what you write, so leave out your API key and customer details.
+
 ![Claude answering an owner's question about a customer's balance and next visit, and declining to move the visit because the connector only reads](docs/screenshot.png)
 
 *Claude's words are copied from a real chat with a FieldRoutes test account (the customer is test data). The box around them is a simplified drawing, not Claude's own screen.*
@@ -374,7 +376,7 @@ MIT. See [LICENSE](LICENSE). Free to use, change and share.
 
 ---
 
-Questions or a bug? [Open an issue](https://github.com/madi-spec/pest-crm-reader-mcp/issues).
+Questions or a problem? [Ask here](https://github.com/madi-spec/pest-crm-reader-mcp/issues/new/choose).
 
 Made by [xrai labs](https://xrailabs.ai). We build AI voice agents for pest control companies.
 

@@ -1,0 +1,40 @@
+name: Ask for a feature
+description: Something you wish you could ask or see that the connector cannot do today.
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anyone on the internet can read this page.** Leave out your API key, your token, and customer names, phone numbers, addresses and balances.
+
+        This connector only reads. It will not book, move, cancel, edit or bill, so please ask for things it could look up.
+  - type: textarea
+    id: ask
+    attributes:
+      label: What would you like to ask your assistant?
+      description: Write it the way you would say it, with no real customer names.
+      placeholder: Which technicians have open time on their routes this Friday?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you do with the answer?
+      description: This helps us pick what to build first.
+    validations:
+      required: false
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you find this out today?
+      description: For example, the report or screen you open and about how long it takes.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you send
+      options:
+        - label: There is no API key, token or customer information in what I wrote or attached.
+          required: true
