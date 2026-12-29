@@ -1,3 +1,4 @@
+import { demoConfig } from './demo.js';
 import { err, ok, type Result } from './result.js';
 
 /**
@@ -12,7 +13,7 @@ export interface ReaderConfig {
   readonly apiBase: string;
   readonly authKey: string;
   readonly authToken: string;
-  /** Minimum gap between two requests, in milliseconds. Never below 1000 (60 a minute). */
+  /** Minimum gap between two requests, in milliseconds. At least 1000 for live requests. Zero for local demo data. */
   readonly minIntervalMs: number;
   /** Requests this process may send before it stops (a hard ceiling, retries included). */
   readonly maxRequests: number;
@@ -114,6 +115,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Result<ReaderConfig, string[
     if (s.ok) subdomain = s.value;
     else problems.push(s.error);
   }
+  if (subdomain === 'demo') return ok(demoConfig());
   if (authKey === '') problems.push(`${ENV.authKey} is not set.`);
   if (authToken === '') problems.push(`${ENV.authToken} is not set.`);
 

@@ -15,6 +15,12 @@
 > - **Who sets it up:** you can, with no coding. In Claude Desktop it is one file and about 5 minutes, once you have a FieldRoutes API key. Getting the key from FieldRoutes support can take a few business days, so ask for it first (see [What you need](#what-you-need)). Other AI apps take about 20 minutes and a few typed commands. You can also hand this page to whoever looks after your computers.
 > - **Where it works:** only in the app you set it up in, on that computer, while the app is open. In Claude, that is the Claude Desktop app. It does not appear on claude.ai in a web browser or in the Claude phone app. Each computer needs its own setup.
 
+## Try it first, no key needed
+
+When you [install the connector](#install-in-claude-desktop), type `demo` in **Company subdomain**. Leave **API key** and **API token** empty and save. Ask the sample questions below. The answers come from made-up records on your computer. The connector never contacts FieldRoutes in this mode.
+
+To use your own records, replace `demo` in the connector settings with your company's subdomain, enter your FieldRoutes API key and token, and save. Restart your AI app and start a new chat.
+
 **Where your data goes.** The connector runs on your own computer. It keeps your API key there and uses it to sign in directly to your company's FieldRoutes account. Your AI app sends your question and the records it looks up to its AI provider as part of the chat. We receive none of your keys, questions or records.
 
 Use a key issued to your company for the offices you are authorized to read. Before connecting, check that your FieldRoutes agreement covers this use and that your company permits the AI provider to handle the records you ask about. Keep your admin login private. Use, keep and share records only as your agreement permits. See the [FieldRoutes Terms of Service, sections 3.F and 4.A](https://www.fieldroutes.com/terms-of-service).
@@ -72,7 +78,7 @@ Double-click `pest-crm-reader.mcpb`. Claude Desktop opens and shows Pest CRM Rea
 *You should see:* Claude asking for three settings (the next step).
 
 **Step 3. Enter your three settings.**
-Claude asks for three things. Fill in all three, then save.
+For made-up data, enter only `demo` as the subdomain and save. For your own records, fill in all three boxes and save.
 
 | Box | What to enter |
 |---|---|
@@ -80,7 +86,7 @@ Claude asks for three things. Fill in all three, then save.
 | **API key** | The API key you got from FieldRoutes. |
 | **API token** | The API token that came with that key. |
 
-Claude keeps the key and the token in your computer's secure storage, not in a text file. The connector cannot start until all three boxes are filled in.
+Claude keeps the key and the token in your computer's secure storage, not in a text file.
 
 *You should see:* **Pest CRM Reader** listed on Claude's **Extensions** page (**Settings > Desktop app**, then **Manage** next to **Extensions**).
 
@@ -295,7 +301,7 @@ The connector's messages name its settings the way the build-it-yourself setup d
 - **On a work (Team or Enterprise) Claude account: Extensions is missing from Settings, you can't install the file, or Pest CRM Reader shows Disabled and Not allowed in your current organization**\
   Your organization's owner may allow only approved extensions. They can add this file for your team: see Anthropic's guide [Enabling and using the desktop extension allowlist](https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist).
 - **Pest CRM Reader is not in the + > Connectors list**\
-  Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that all three boxes are filled in.
+  Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that the subdomain is `demo` or all three boxes are filled in.
 - **Pest CRM Reader is switched off, or shows an error**\
   Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next item).
 - **You want to read the log**\
