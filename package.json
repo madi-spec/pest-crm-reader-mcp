@@ -1,6 +1,6 @@
 {
   "name": "pest-crm-reader-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only MCP server that lets a pest control company ask its AI assistant about its own customers, appointments, plans, invoices and routes. Works with the FieldRoutes API. Unofficial.",
   "scripts": {
     "build": "tsc -p tsconfig.json",
