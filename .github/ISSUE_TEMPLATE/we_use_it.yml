@@ -1,0 +1,60 @@
+name: Tell us you use it
+description: Two minutes. What you ask it, and what would make it more useful.
+title: "We use it: "
+labels: ["we use it"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The connector does not tell us who uses it, so this is how we find out.
+
+        **Anyone on the internet can read this page.** Leave out your API key, your token and customer details, and leave out your company's name if you would rather not share it.
+  - type: textarea
+    id: asks
+    attributes:
+      label: What do you ask it most?
+      description: Write it with no real customer names.
+      placeholder: Who owes us the most right now?
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which AI app do you use it in?
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Another app
+    validations:
+      required: true
+  - type: dropdown
+    id: offices
+    attributes:
+      label: How many offices do you have?
+      options:
+        - "1"
+        - 2 to 5
+        - 6 to 20
+        - More than 20
+    validations:
+      required: false
+  - type: textarea
+    id: better
+    attributes:
+      label: What would make it more useful?
+    validations:
+      required: false
+  - type: input
+    id: company
+    attributes:
+      label: Your company, if you want to say
+      description: Public, and not needed.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you send
+      options:
+        - label: There is no API key, token or customer information in what I wrote or attached.
+          required: true

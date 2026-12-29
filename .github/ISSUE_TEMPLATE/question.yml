@@ -1,0 +1,44 @@
+name: Ask a question or report a problem
+description: Setup, an answer that looks wrong, an error message, or anything you want to know.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anyone on the internet can read this page.** Leave out your API key, your token, and customer names, phone numbers, addresses and balances. Hide them in screenshots too.
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you want to know, or what went wrong?
+      description: Plain words are fine. If you saw an error message, copy its words here, without any key or customer details.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which AI app do you use it in?
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Another app
+        - I have not set it up yet
+    validations:
+      required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: What kind of computer?
+      options:
+        - Windows
+        - Mac
+        - Something else
+    validations:
+      required: false
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you send
+      options:
+        - label: There is no API key, token or customer information in what I wrote or attached.
+          required: true
