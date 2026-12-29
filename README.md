@@ -374,6 +374,8 @@ npm run check          # type-check, build, and run the tests (no network, no ke
 npm run pack:desktop   # build pest-crm-reader.mcpb for Claude Desktop (needs bash)
 ```
 
+To release a new version, raise the version number and run the [release workflow](.github/workflows/release.yml). It builds the file, tries it with no network and puts it on a draft release. The steps are at the top of that file.
+
 The code is TypeScript in strict mode and uses the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) over stdio. The tests use made-up data only.
 
 ## License
