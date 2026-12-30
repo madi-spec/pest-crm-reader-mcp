@@ -41,7 +41,7 @@ export function buildSetupServer(problems: readonly string[]): McpServer {
     ...tool,
     run: () => Promise.resolve({ isError: true, content: [{ type: 'text', text: message }] }),
   }));
-  return serve(`${message}\nTell the owner this before anything else.`, tools);
+  return serve(`${message}\nTell the owner this when they ask for anything from FieldRoutes.`, tools);
 }
 
 export function buildServer(cfg: ReaderConfig, deps: Partial<ClientDeps> = {}): { server: McpServer; client: ReadOnlyClient } {

@@ -65,6 +65,16 @@ describe('config', () => {
     expect(w).toContain('- PEST_READER_MAX_REQUESTS must be a whole number');
   });
 
+  it('never repeats what was typed in a wrong setting: it may be a key', () => {
+    const typed = 'made_up_token_value';
+    for (const name of ['FIELDROUTES_SUBDOMAIN', 'PEST_READER_MIN_INTERVAL_MS', 'PEST_READER_MAX_REQUESTS', 'PEST_READER_OFFICE_IDS']) {
+      const r = loadConfig({ ...base, [name]: `${typed} ` });
+      expect(r.ok, name).toBe(false);
+      expect(setupMessage(r.ok ? [] : r.error), name).toContain(name);
+      expect(setupMessage(r.ok ? [] : r.error), name).not.toContain(typed);
+    }
+  });
+
   it('never paces faster than 60 a minute and caps the request ceiling', () => {
     expect(loadConfig({ ...base, PEST_READER_MIN_INTERVAL_MS: '200' }).ok).toBe(false);
     expect(loadConfig({ ...base, PEST_READER_MAX_REQUESTS: '50000' }).ok).toBe(false);

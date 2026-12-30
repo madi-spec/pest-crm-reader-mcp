@@ -83,7 +83,7 @@ function parseIntSetting(
 ): Result<number, string> {
   const raw = env[name];
   if (raw === undefined || raw.trim() === '') return ok(fallback);
-  if (!/^\d+$/.test(raw.trim())) return err(`${name} must be a whole number (got "${raw.slice(0, 40)}").`);
+  if (!/^\d+$/.test(raw.trim())) return err(`${name} must be a whole number. What was entered (${raw.trim().length} characters) is not one.`);
   const n = Number(raw.trim());
   if (n < min || n > max) return err(`${name} must be between ${min} and ${max} (got ${n}).`);
   return ok(n);
@@ -94,7 +94,7 @@ function parseOfficeIds(raw: string | undefined): Result<readonly number[], stri
   const parts = raw.split(',').map((p) => p.trim()).filter((p) => p !== '');
   const ids: number[] = [];
   for (const p of parts) {
-    if (!/^\d{1,9}$/.test(p)) return err(`${ENV.officeIds} must be office ids separated by commas, like "1,4" (got "${raw.slice(0, 80)}").`);
+    if (!/^\d{1,9}$/.test(p)) return err(`${ENV.officeIds} must be office ids separated by commas, like "1,4". What was entered (${raw.trim().length} characters) is not that.`);
     ids.push(Number(p));
   }
   return ok(ids);
