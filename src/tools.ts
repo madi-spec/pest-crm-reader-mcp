@@ -183,7 +183,7 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
       description:
         'Find customers by name, phone, email, street address, zip, company name or customer id. Returns each match with status, contact details, service address and balance owed (in dollars). Use get_customer for one customer\'s full record.',
       inputSchema: {
-        name: z.string().min(2).max(80).optional().describe('Last name, or "first last". Matches names that start with these words.'),
+        name: z.string().min(2).max(80).optional().describe('Last name, "first last" or "last, first". Matches names that start with these words. One word that is nobody\'s last name is tried as a first name.'),
         phone: z.string().max(30).optional().describe('Any 10-digit US phone number, in any format'),
         email: z.string().max(120).optional().describe('Exact email address'),
         address: z.string().min(3).max(120).optional().describe('Part of the service street address, e.g. "112 Oak"'),
@@ -197,8 +197,11 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
         const args = a as { name?: string; phone?: string; email?: string; address?: string; zip?: string; company?: string; customerId?: number; status: string; limit: number };
         const f: Record<string, Filters[string]> = {};
         if (args.name) {
-          const words = args.name.trim().split(/\s+/);
+          // "Last, First" is how FieldRoutes lists print a name.
+          const [before = '', after = ''] = args.name.split(',', 2).map((s) => s.trim());
+          const words = `${after} ${before}`.trim().split(/\s+/);
           const last = words.length > 1 ? words.slice(1).join(' ') : words[0] ?? '';
+          if (last === '') return refuse('Give a name with letters in it.'); // an empty start would match everybody
           f['lname'] = { operator: 'STARTSWITH', value: last };
           if (words.length > 1 && words[0]) f['fname'] = { operator: 'STARTSWITH', value: words[0] };
         }
@@ -216,11 +219,19 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
         if (args.status === 'active') f['active'] = 1;
         if (args.status === 'inactive') f['active'] = 0;
 
-        const res = await client.search('customer', f);
+        let res = await client.search('customer', f);
         if (!res.ok) return failure(res.error);
+        // One word is read as a last name. When nobody has it, it may be a first name: one more request, only then.
+        let byFirstName = '';
+        if (res.value.matched === 0 && f['lname'] && !f['fname']) {
+          const { lname, ...rest } = f;
+          res = await client.search('customer', { ...rest, fname: lname });
+          if (!res.ok) return failure(res.error);
+          byFirstName = res.value.matched > 0 ? ' No last name matched, so these match by first name.' : ' No last name and no first name matched.';
+        }
         const rows = [...res.value.rows].sort((x, y) => (text(y, 'status') ?? '').localeCompare(text(x, 'status') ?? '') || (joinName(x) ?? '').localeCompare(joinName(y) ?? ''));
         const out = rows.slice(0, args.limit).map(customerSummary);
-        return answer(`${shown(out.length, res.value.matched, 'matching customers')}${partial(res.value, 'the order and the list')}`, out);
+        return answer(`${shown(out.length, res.value.matched, 'matching customers')}${byFirstName}${partial(res.value, 'the order and the list')}`, out);
       },
     },
     {

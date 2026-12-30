@@ -2,14 +2,16 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { demoFetch } from './demo.js';
 import { loadConfig } from './config.js';
-import { buildServer, SERVER_NAME, SERVER_VERSION } from './server.js';
+import { buildServer, buildSetupServer, SERVER_NAME, SERVER_VERSION } from './server.js';
 
 // stdout carries the MCP protocol only; everything for people goes to stderr.
 async function main(): Promise<void> {
   const cfg = loadConfig(process.env);
   if (!cfg.ok) {
-    process.stderr.write(`${SERVER_NAME}: cannot start.\n${cfg.error.map((p) => `  - ${p}`).join('\n')}\n`);
-    process.exit(2);
+    // Started all the same: every answer then says which setting to fix. Nothing is read and nothing is sent.
+    process.stderr.write(`${SERVER_NAME} ${SERVER_VERSION}: not set up yet.\n${cfg.error.map((p) => `  - ${p}`).join('\n')}\n`);
+    await buildSetupServer(cfg.error).connect(new StdioServerTransport());
+    return;
   }
   const demo = cfg.value.subdomain === 'demo';
   const { server } = buildServer(cfg.value, demo ? { fetch: demoFetch } : {});

@@ -288,7 +288,7 @@ No tool here can reschedule, cancel or change anything, so your assistant cannot
 
 ## Troubleshooting
 
-The connector's messages name its settings the way the build-it-yourself setup does. In Claude Desktop, `FIELDROUTES_SUBDOMAIN`, `FIELDROUTES_AUTH_KEY` and `FIELDROUTES_AUTH_TOKEN` are the **Company subdomain**, **API key** and **API token** boxes. Claude often puts the connector's message in its own words. To get the exact wording, ask: "What exact message did Pest CRM Reader send back?"
+Some of the connector's messages name its settings the way the build-it-yourself setup does. In Claude Desktop, `FIELDROUTES_SUBDOMAIN`, `FIELDROUTES_AUTH_KEY` and `FIELDROUTES_AUTH_TOKEN` are the **Company subdomain**, **API key** and **API token** boxes. Claude often puts the connector's message in its own words. To get the exact wording, ask: "What exact message did Pest CRM Reader send back?"
 
 **To change a setting in Claude Desktop:** click your initials or name in the lower left corner, choose **Settings**, go to **Desktop app** and click **Manage** next to **Extensions**. Click **Pest CRM Reader** to review its settings, fix the box, save, then quit Claude completely and open it again (see [Install, Step 4](#install-in-claude-desktop)).
 
@@ -302,10 +302,12 @@ The connector's messages name its settings the way the build-it-yourself setup d
   Your organization's owner may allow only approved extensions. They can add this file for your team: see Anthropic's guide [Enabling and using the desktop extension allowlist](https://support.claude.com/en/articles/12592343-enabling-and-using-the-desktop-extension-allowlist).
 - **Pest CRM Reader is not in the + > Connectors list**\
   Quit Claude completely and open it again (Install, Step 4). If it is still missing, look on the **Extensions** page. If it is not there, install it again. If it is there, click it and check that it is switched on (not **Disabled**) and that the subdomain is `demo` or all three boxes are filled in.
+- **Claude says Pest CRM Reader is not set up yet**\
+  One of the three boxes is empty or holds something else than it should. The message names the box. Fix it, save, quit Claude completely and open it again (see "To change a setting" above), then start a new chat.
 - **Pest CRM Reader is switched off, or shows an error**\
   Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next item).
 - **You want to read the log**\
-  Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. Find the line `pest-crm-reader: cannot start`. Each line under it names one setting to fix.
+  Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. If you find a line with `not set up yet` (`cannot start` in version 0.2.0 and older), each line under it names one setting to fix.
 - **`FIELDROUTES_SUBDOMAIN looks like an API key or token`**\
   The key or token was pasted into the **Company subdomain** box. That box is not kept in secure storage, so the key must be replaced. For now, put the subdomain, the key and the token each in its own box. Then ask FieldRoutes support for a new key: send the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in the **API key** and **API token** boxes (see "To change a setting" above).
 - **`FIELDROUTES_SUBDOMAIN must be your company's subdomain`**\
