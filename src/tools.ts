@@ -127,6 +127,36 @@ function realId(r: Row, key: string): number | null {
   return n !== null && n > 0 ? n : null;
 }
 
+/** One way to read a typed name: what to search for, and the same in words. */
+interface NameReading {
+  readonly filters: Filters;
+  readonly says: string;
+  /** Set when this reading takes the one word typed as a first name. */
+  readonly onlyFirst?: string;
+}
+
+/**
+ * How a typed name may be meant, the likely way first. A comma settles it: "Last, First" is how FieldRoutes lists print a
+ * name. Without one, a single word may be a last or a first name, and more words may be one long last name ("De La Cruz").
+ * Empty when nothing is left to search for.
+ */
+function readName(typed: string): NameReading[] {
+  const starts = (first: string, last: string): NameReading => ({
+    filters: {
+      ...(last && { lname: { operator: 'STARTSWITH' as const, value: last } }),
+      ...(first && { fname: { operator: 'STARTSWITH' as const, value: first } }),
+    },
+    says: [first && `a first name starting with "${first}"`, last && `a last name starting with "${last}"`].filter(Boolean).join(' and '),
+  });
+  const [before = '', after = ''] = typed.split(',').map((s) => s.trim().replace(/\s+/g, ' '));
+  if (typed.includes(',')) return before || after ? [starts(after, before)] : [];
+  if (before === '') return [];
+  const [first = '', ...rest] = before.split(' ');
+  return rest.length === 0
+    ? [starts('', first), { ...starts(first, ''), onlyFirst: first }]
+    : [starts(first, rest.join(' ')), starts('', before)];
+}
+
 export function buildTools(client: ReadOnlyClient): ToolSpec[] {
   const lookups = new Lookups(client);
 
@@ -183,7 +213,7 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
       description:
         'Find customers by name, phone, email, street address, zip, company name or customer id. Returns each match with status, contact details, service address and balance owed (in dollars). Use get_customer for one customer\'s full record.',
       inputSchema: {
-        name: z.string().min(2).max(80).optional().describe('Last name, or "first last". Matches names that start with these words.'),
+        name: z.string().min(2).max(80).optional().describe('Last name, "first last" or "last, first". Finds names that start with these words. One word is read as a last name, and as a first name when no last name starts with it. For a first name only, start with a comma: ", John".'),
         phone: z.string().max(30).optional().describe('Any 10-digit US phone number, in any format'),
         email: z.string().max(120).optional().describe('Exact email address'),
         address: z.string().min(3).max(120).optional().describe('Part of the service street address, e.g. "112 Oak"'),
@@ -196,12 +226,8 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
       run: async (a) => {
         const args = a as { name?: string; phone?: string; email?: string; address?: string; zip?: string; company?: string; customerId?: number; status: string; limit: number };
         const f: Record<string, Filters[string]> = {};
-        if (args.name) {
-          const words = args.name.trim().split(/\s+/);
-          const last = words.length > 1 ? words.slice(1).join(' ') : words[0] ?? '';
-          f['lname'] = { operator: 'STARTSWITH', value: last };
-          if (words.length > 1 && words[0]) f['fname'] = { operator: 'STARTSWITH', value: words[0] };
-        }
+        const readings = args.name ? readName(args.name) : [];
+        if (args.name && readings.length === 0) return refuse('Give a name with letters in it.'); // an empty start would match everybody
         if (args.phone) {
           const digits = args.phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
           if (digits.length !== 10) return refuse('A phone number needs 10 digits.');
@@ -212,15 +238,30 @@ export function buildTools(client: ReadOnlyClient): ToolSpec[] {
         if (args.zip) f['zip'] = args.zip;
         if (args.company) f['companyName'] = { operator: 'CONTAINS', value: args.company.trim() };
         if (args.customerId) f['customerIDs'] = [args.customerId];
-        if (Object.keys(f).length === 0) return refuse('Give at least one of: name, phone, email, address, zip, company or customerId.');
+        if (Object.keys(f).length === 0 && readings.length === 0) return refuse('Give at least one of: name, phone, email, address, zip, company or customerId.');
         if (args.status === 'active') f['active'] = 1;
         if (args.status === 'inactive') f['active'] = 0;
 
-        const res = await client.search('customer', f);
+        const [likely, other] = readings;
+        let res = await client.search('customer', { ...f, ...likely?.filters });
         if (!res.ok) return failure(res.error);
+        // Which reading of the name the list comes from. The other reading costs one more request, only when the first finds nobody.
+        let how = '';
+        if (likely && other) {
+          const alsoFits = Object.keys(f).length > 0 ? ' who also fits the other filters' : '';
+          if (res.value.matched > 0) {
+            if (other.onlyFirst) how = ` These have ${likely.says}. For a first name only, search for ", ${other.onlyFirst}".`;
+          } else {
+            res = await client.search('customer', { ...f, ...other.filters });
+            if (!res.ok) return failure(res.error);
+            how = res.value.matched > 0
+              ? ` Found nobody with ${likely.says}${alsoFits}, so these have ${other.says}.`
+              : ` Found nobody with ${likely.says}, or with ${other.says}${alsoFits}.`;
+          }
+        }
         const rows = [...res.value.rows].sort((x, y) => (text(y, 'status') ?? '').localeCompare(text(x, 'status') ?? '') || (joinName(x) ?? '').localeCompare(joinName(y) ?? ''));
         const out = rows.slice(0, args.limit).map(customerSummary);
-        return answer(`${shown(out.length, res.value.matched, 'matching customers')}${partial(res.value, 'the order and the list')}`, out);
+        return answer(`${shown(out.length, res.value.matched, 'matching customers')}${how}${partial(res.value, 'the order and the list')}`, out);
       },
     },
     {

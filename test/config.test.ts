@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadConfig, parseSubdomain } from '../src/config.js';
+import { loadConfig, parseSubdomain, setupMessage } from '../src/config.js';
 
 const base = { FIELDROUTES_SUBDOMAIN: 'acmepest', FIELDROUTES_AUTH_KEY: 'k'.repeat(20), FIELDROUTES_AUTH_TOKEN: 't'.repeat(20) };
 
@@ -47,6 +47,32 @@ describe('config', () => {
     const r = loadConfig({});
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toHaveLength(3);
+  });
+
+  it('reads an empty box passed on as its own placeholder as empty', () => {
+    const r = loadConfig({ FIELDROUTES_SUBDOMAIN: 'acmepest', FIELDROUTES_AUTH_KEY: '${user_config.auth_key}', FIELDROUTES_AUTH_TOKEN: ' ${user_config.auth_token} ' });
+    expect(!r.ok && r.error).toEqual(['FIELDROUTES_AUTH_KEY is not set.', 'FIELDROUTES_AUTH_TOKEN is not set.']);
+  });
+
+  it('tells the owner which box to fix, by the name on the screen', () => {
+    const r = loadConfig({ FIELDROUTES_SUBDOMAIN: 'acmepest', FIELDROUTES_AUTH_KEY: 'k'.repeat(20) });
+    const m = setupMessage(r.ok ? [] : r.error);
+    expect(m).toContain('- The "API token" box (FIELDROUTES_AUTH_TOKEN) is empty.');
+    expect(m).not.toContain('"API key" box');
+    const wrong = loadConfig({ ...base, FIELDROUTES_SUBDOMAIN: 'acme pest', PEST_READER_MAX_REQUESTS: 'x' });
+    const w = setupMessage(wrong.ok ? [] : wrong.error);
+    expect(w).toContain('- The "Company subdomain" box (FIELDROUTES_SUBDOMAIN) must be your company\'s subdomain');
+    expect(w).toContain('- PEST_READER_MAX_REQUESTS must be a whole number');
+  });
+
+  it('never repeats what was typed in a wrong setting: it may be a key', () => {
+    const typed = 'made_up_token_value';
+    for (const name of ['FIELDROUTES_SUBDOMAIN', 'PEST_READER_MIN_INTERVAL_MS', 'PEST_READER_MAX_REQUESTS', 'PEST_READER_OFFICE_IDS']) {
+      const r = loadConfig({ ...base, [name]: `${typed} ` });
+      expect(r.ok, name).toBe(false);
+      expect(setupMessage(r.ok ? [] : r.error), name).toContain(name);
+      expect(setupMessage(r.ok ? [] : r.error), name).not.toContain(typed);
+    }
   });
 
   it('never paces faster than 60 a minute and caps the request ceiling', () => {

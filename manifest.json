@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "pest-crm-reader",
   "display_name": "Pest CRM Reader",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Ask Claude about your own customers, visits, invoices and routes. Read-only. Works with the FieldRoutes API. Unofficial.",
   "long_description": "Pest CRM Reader lets a pest control company ask Claude about its own data: who a customer is and what they owe, which visits are booked and with which technician, what each route looks like for a day, service plans, invoices and service history.\n\nIt only reads. There is no tool that can add, change or delete anything, and the code refuses any request that is not a search or a lookup. It runs on your computer with your own FieldRoutes API key and token, and talks only to your company's own FieldRoutes address. Nothing goes to us.\n\nUnofficial: not affiliated with or endorsed by FieldRoutes or ServiceTitan. Your use of the FieldRoutes API is governed by your own agreement with FieldRoutes.",
   "author": {

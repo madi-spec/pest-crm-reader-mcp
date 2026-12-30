@@ -106,6 +106,76 @@ describe('tools', () => {
     expect(search?.body['fname']).toEqual({ operator: 'STARTSWITH', value: 'Pat' });
   });
 
+  it('find_customers reads "Last, First" the way FieldRoutes lists print it', async () => {
+    const { call, calls } = await connect();
+    for (const name of ['Exam, Pat', 'Exam,', ', Pat', 'Smith, Mary Ann', 'Smith,  John & Jane', 'De La Cruz,']) await call('find_customers', { name });
+    const asked = calls.filter((c) => c.path === '/customer/search').map((c) => [c.body['lname'], c.body['fname']]);
+    const starts = (value: string) => ({ operator: 'STARTSWITH', value });
+    expect(asked).toEqual([
+      [starts('Exam'), starts('Pat')], [starts('Exam'), undefined], [undefined, starts('Pat')],
+      [starts('Smith'), starts('Mary Ann')], [starts('Smith'), starts('John & Jane')], [starts('De La Cruz'), undefined],
+    ]);
+  });
+
+  it('find_customers tries one word as a first name only when no last name matches, and says so', async () => {
+    const none = { json: { success: true, count: '0', customerIDs: [], customers: [] } };
+    const { call, calls } = await connect((path, body) => (path === '/customer/search' && body['lname'] ? none : undefined));
+    const r = await call('find_customers', { name: 'Pat', status: 'active' });
+    const searches = calls.filter((c) => c.path === '/customer/search');
+    expect(searches).toHaveLength(2);
+    expect(searches[1]?.body['fname']).toEqual({ operator: 'STARTSWITH', value: 'Pat' });
+    expect(searches[1]?.body['lname']).toBeUndefined();
+    expect(searches[1]?.body['active']).toEqual(searches[0]?.body['active']);
+    expect(r.text).toContain('"name": "Pat Example"');
+    expect(r.text).toContain('Found nobody with a last name starting with "Pat" who also fits the other filters, so these have a first name starting with "Pat".');
+  });
+
+  it('find_customers says a one-word match is by last name, and how to ask for the first name', async () => {
+    const { call, calls } = await connect();
+    expect((await call('find_customers', { name: 'Exam' })).text).toContain('These have a last name starting with "Exam". For a first name only, search for ", Exam".');
+    expect((await call('find_customers', { name: ', Pat' })).text).not.toMatch(/These have|Found nobody/);
+    expect(calls.filter((c) => c.path === '/customer/search')).toHaveLength(2);
+  });
+
+  it('find_customers tries several words as one long last name when nobody has them as first and last name', async () => {
+    const none = { json: { success: true, count: '0', customerIDs: [], customers: [] } };
+    const { call, calls } = await connect((path, body) => (path === '/customer/search' && body['fname'] ? none : undefined));
+    const r = await call('find_customers', { name: 'De La Cruz' });
+    const searches = calls.filter((c) => c.path === '/customer/search');
+    expect(searches).toHaveLength(2);
+    expect(searches[1]?.body['lname']).toEqual({ operator: 'STARTSWITH', value: 'De La Cruz' });
+    expect(searches[1]?.body['fname']).toBeUndefined();
+    expect(r.text).toContain('so these have a last name starting with "De La Cruz".');
+  });
+
+  it('find_customers asks once when the first search finds somebody, or when a comma settles which name is which', async () => {
+    for (const name of ['Exam', 'Pat Exam']) {
+      const hit = await connect();
+      await hit.call('find_customers', { name });
+      expect(hit.calls.filter((c) => c.path === '/customer/search'), name).toHaveLength(1);
+    }
+    const miss = await connect((path) => (path === '/customer/search' ? { json: { success: true, count: '0', customerIDs: [], customers: [] } } : undefined));
+    const r = await miss.call('find_customers', { name: 'Nobody, Pat' });
+    expect(miss.calls.filter((c) => c.path === '/customer/search')).toHaveLength(1);
+    expect(r.text).toContain('0 matching customers');
+  });
+
+  it('find_customers says when a word is nobody\'s last or first name', async () => {
+    const { call } = await connect((path) => (path === '/customer/search' ? { json: { success: true, count: '0', customerIDs: [], customers: [] } } : undefined));
+    expect((await call('find_customers', { name: 'Zzz' })).text).toContain('Found nobody with a last name starting with "Zzz", or with a first name starting with "Zzz".');
+    // Somebody may have the name and be left out by another filter: the answer must not say that nobody has it.
+    for (const other of [{ status: 'inactive' }, { zip: '99999' }, { phone: '5555550199' }, { customerId: 7 }]) {
+      expect((await call('find_customers', { name: 'Zzz', ...other })).text, JSON.stringify(other)).toContain('who also fits the other filters.');
+    }
+  });
+
+  it('find_customers never turns an empty name into a search for everybody', async () => {
+    const { call, calls } = await connect();
+    expect((await call('find_customers', { name: ' , ' })).isError).toBe(true);
+    for (const name of [',,', '   ', ' , , ']) expect((await call('find_customers', { name })).isError, name).toBe(true);
+    expect(calls).toHaveLength(0);
+  });
+
   it('find_customers with nothing to search by is refused without a request', async () => {
     const { call, calls } = await connect();
     const r = await call('find_customers', {});

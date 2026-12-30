@@ -176,7 +176,7 @@ claude mcp add pest-crm-reader --scope user -e FIELDROUTES_SUBDOMAIN=acmepest -e
 
 Then start a new Claude Code session and type `/mcp`. Or, in any command window, run `claude mcp list`.
 
-*You should see:* **pest-crm-reader** shown as connected.
+*You should see:* **pest-crm-reader** shown as connected. It connects even when a setting is empty or wrong, so also ask it one question, like "List our offices": if something is missing, the answer names it.
 
 **Any other app that runs MCP servers.** Add a local (stdio) MCP server with the command `node`, the path from Step 5 as its argument, and the three settings. Most apps (Cursor, Windsurf and others) take it in this shape:
 
@@ -269,7 +269,7 @@ The first question after you open your AI app takes about 5 requests, a few more
 ## Your data and your keys
 
 - **The connector runs on your computer.** It talks only to your own `<subdomain>.pestroutes.com` address. Your keys and data never pass through any server of ours. It refuses to send your key to any other address.
-- **Your keys are sent only to FieldRoutes, with each request.** The connector never writes the API key or token to its log, and it removes them from anything FieldRoutes sends back before your assistant sees it. Put each one in its own box: whatever is in the **Company subdomain** box shows up in Claude's log and in error messages. If a key or token is pasted there by mistake, the connector refuses to start without repeating it. Replace that key anyway: send FieldRoutes support the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in their boxes.
+- **Your keys are sent only to FieldRoutes, with each request.** The connector never writes the API key or token to its log, and it removes them from anything FieldRoutes sends back before your assistant sees it. Put each one in its own box: whatever is in the **Company subdomain** box shows up in Claude's log and in error messages. If a key or token is pasted there by mistake, the connector looks nothing up and does not repeat it. Replace that key anyway: send FieldRoutes support the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in their boxes.
 - **Your assistant sees whatever the tools return,** including customer names, addresses, phone numbers and balances. That data goes to whichever AI provider you use. Use an AI plan your company is comfortable trusting with customer data. On a personal (non-work) Claude plan, open **Settings > Privacy** and look at **Help improve our AI models**. Turn it off if you don't want chats that hold customer details used to train Claude.
 - **Your assistant never sees the payment details FieldRoutes keeps on file:** card numbers, a card's last four digits or expiry date, bank account details, or customer portal login links. FieldRoutes sends some of these inside each customer record, and the connector leaves them out of every answer. It does say whether autopay is on and whether it uses a card or a bank account. Notes on a visit are passed on exactly as someone typed them, so anything typed into a note (even a card number) reaches your assistant.
 
@@ -288,7 +288,7 @@ No tool here can reschedule, cancel or change anything, so your assistant cannot
 
 ## Troubleshooting
 
-The connector's messages name its settings the way the build-it-yourself setup does. In Claude Desktop, `FIELDROUTES_SUBDOMAIN`, `FIELDROUTES_AUTH_KEY` and `FIELDROUTES_AUTH_TOKEN` are the **Company subdomain**, **API key** and **API token** boxes. Claude often puts the connector's message in its own words. To get the exact wording, ask: "What exact message did Pest CRM Reader send back?"
+Some of the connector's messages name its settings the way the build-it-yourself setup does. In Claude Desktop, `FIELDROUTES_SUBDOMAIN`, `FIELDROUTES_AUTH_KEY` and `FIELDROUTES_AUTH_TOKEN` are the **Company subdomain**, **API key** and **API token** boxes. Claude often puts the connector's message in its own words. To get the exact wording, ask: "What exact message did Pest CRM Reader send back?"
 
 **To change a setting in Claude Desktop:** click your initials or name in the lower left corner, choose **Settings**, go to **Desktop app** and click **Manage** next to **Extensions**. Click **Pest CRM Reader** to review its settings, fix the box, save, then quit Claude completely and open it again (see [Install, Step 4](#install-in-claude-desktop)).
 
@@ -305,10 +305,10 @@ The connector's messages name its settings the way the build-it-yourself setup d
 - **Pest CRM Reader is switched off, or shows an error**\
   Switch it on under **+ > Connectors**. If it shows an error, check its three boxes (see "To change a setting" above). To see the exact reason, read its log (next item).
 - **You want to read the log**\
-  Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. Find the line `pest-crm-reader: cannot start`. Each line under it names one setting to fix.
-- **`FIELDROUTES_SUBDOMAIN looks like an API key or token`**\
+  Open Claude's log folder. **Mac:** in Finder choose **Go > Go to Folder** and paste `~/Library/Logs/Claude`. **Windows:** paste `%LOCALAPPDATA%\Claude\logs` into the File Explorer address bar; if that folder does not exist, try `%APPDATA%\Claude\logs`. Open the newest file whose name starts with `mcp-server-` and names this connector. If you find a line with `not set up yet` (`cannot start` in version 0.2.0 and older), each line under it names one setting to fix.
+- **"looks like an API key or token"**\
   The key or token was pasted into the **Company subdomain** box. That box is not kept in secure storage, so the key must be replaced. For now, put the subdomain, the key and the token each in its own box. Then ask FieldRoutes support for a new key: send the message in [What you need](#what-you-need) and add "Please also turn off the key we got for this tool on [date], and only that key." When the new key and token come, put them in the **API key** and **API token** boxes (see "To change a setting" above).
-- **`FIELDROUTES_SUBDOMAIN must be your company's subdomain`**\
+- **"must be your company's subdomain"**\
   The **Company subdomain** box holds something that is not a subdomain, such as a space, `www` or another website's address. Enter just the first part of the address you sign in to FieldRoutes at, like `acmepest`. A subdomain that is spelled wrong may show "Could not reach" or "refused the API key or token" instead (see [below](#messages-from-the-connector-any-app)).
 
 ### While you build it yourself
@@ -326,10 +326,12 @@ The connector's messages name its settings the way the build-it-yourself setup d
 - **The app's log says `Cannot find module`**\
   The path in the settings is wrong, or the build did not finish. Copy the path again (Step 5) and check that the `dist` folder has `index.js` in it.
 - **Claude Code's `/mcp` shows pest-crm-reader as failed**\
-  Check the values and the path you typed. To start over, run `claude mcp remove pest-crm-reader --scope user` and add it again (Step 6).
+  Check the path you typed. A wrong key or subdomain does not show here: ask a question and read the answer. To start over, run `claude mcp remove pest-crm-reader --scope user` and add it again (Step 6).
 
 ### Messages from the connector (any app)
 
+- **"is not set up yet, so nothing was looked up"**\
+  A setting is empty or holds something else than it should. The message names each one. In Claude Desktop, fix the box (see "To change a setting" above). In another app, correct the setting where you added the connector. Then quit the app completely, open it again and start a new chat.
 - **"Could not reach … pestroutes.com"**\
   The subdomain is misspelled, or this computer is offline. Check it against the address you sign in to FieldRoutes at.
 - **"refused the API key or token"**\

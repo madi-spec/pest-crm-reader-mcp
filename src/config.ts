@@ -83,7 +83,7 @@ function parseIntSetting(
 ): Result<number, string> {
   const raw = env[name];
   if (raw === undefined || raw.trim() === '') return ok(fallback);
-  if (!/^\d+$/.test(raw.trim())) return err(`${name} must be a whole number (got "${raw.slice(0, 40)}").`);
+  if (!/^\d+$/.test(raw.trim())) return err(`${name} must be a whole number. What was entered (${raw.trim().length} characters) is not one.`);
   const n = Number(raw.trim());
   if (n < min || n > max) return err(`${name} must be between ${min} and ${max} (got ${n}).`);
   return ok(n);
@@ -94,22 +94,49 @@ function parseOfficeIds(raw: string | undefined): Result<readonly number[], stri
   const parts = raw.split(',').map((p) => p.trim()).filter((p) => p !== '');
   const ids: number[] = [];
   for (const p of parts) {
-    if (!/^\d{1,9}$/.test(p)) return err(`${ENV.officeIds} must be office ids separated by commas, like "1,4" (got "${raw.slice(0, 80)}").`);
+    if (!/^\d{1,9}$/.test(p)) return err(`${ENV.officeIds} must be office ids separated by commas, like "1,4". What was entered (${raw.trim().length} characters) is not that.`);
     ids.push(Number(p));
   }
   return ok(ids);
+}
+
+/** A setting as typed, or '' when its box was left empty. Some apps pass an empty box on as its own placeholder. */
+function setting(env: NodeJS.ProcessEnv, name: string): string {
+  const s = (env[name] ?? '').trim();
+  return /^\$\{user_config\.\w+\}$/.test(s) ? '' : s;
+}
+
+/** What Claude Desktop calls each setting. The other apps show the setting's own name. */
+const BOX: Readonly<Record<string, string>> = {
+  [ENV.subdomain]: 'Company subdomain',
+  [ENV.authKey]: 'API key',
+  [ENV.authToken]: 'API token',
+};
+
+/** What to tell the owner when the settings are missing or wrong: each problem with the box it is about, then how to fix it. */
+export function setupMessage(problems: readonly string[]): string {
+  const lines = problems.map((p) => {
+    const name = Object.keys(BOX).find((n) => p.startsWith(`${n} `));
+    return name ? `- The "${BOX[name]}" box (${name})${p.slice(name.length).replace(/^ is not set\.$/, ' is empty.')}` : `- ${p}`;
+  });
+  return [
+    'Pest CRM Reader is not set up yet, so nothing was looked up.',
+    ...lines,
+    'To fix it in Claude Desktop: open Settings, go to Desktop app, click Manage next to Extensions, click Pest CRM Reader, correct the boxes above and save. Then quit Claude completely, open it again and start a new chat. In another app, correct the same settings where you added this connector.',
+    'To try it first on made-up data, type demo in the "Company subdomain" box and leave the other two empty.',
+  ].join('\n');
 }
 
 /** Reads and checks the configuration. Every problem is reported at once, in plain words. */
 export function loadConfig(env: NodeJS.ProcessEnv): Result<ReaderConfig, string[]> {
   const problems: string[] = [];
 
-  const rawSub = env[ENV.subdomain] ?? '';
-  const authKey = (env[ENV.authKey] ?? '').trim();
-  const authToken = (env[ENV.authToken] ?? '').trim();
+  const rawSub = setting(env, ENV.subdomain);
+  const authKey = setting(env, ENV.authKey);
+  const authToken = setting(env, ENV.authToken);
 
   let subdomain = '';
-  if (rawSub.trim() === '') problems.push(`${ENV.subdomain} is not set.`);
+  if (rawSub === '') problems.push(`${ENV.subdomain} is not set.`);
   else {
     const s = parseSubdomain(rawSub);
     if (s.ok) subdomain = s.value;
